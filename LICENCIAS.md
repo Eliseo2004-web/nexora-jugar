@@ -4,10 +4,11 @@
 |---|---|---|
 | Kael, Lyra, Devorador, Parásito, Evolutivo, Invocador, Sylvagor, coloso, armas, granadas, cofres, adornos de skins, árboles, hongos, cristales, torreta, altar y demás modelos | Hechos para este juego (`generadores/`) | Propios |
 | Animaciones, texturas, rostro pintado, iconos y efectos | Hechos para este juego | Propios |
-| Sonidos y música | Generados para este juego (`generadores/sonidos.mjs`) | Propios |
+| Efectos de sonido y música (17 pistas) | Compuestos y sintetizados para este juego (`generadores/sonidos.mjs`, `musica.mjs`), sin muestras de terceros | Propios |
 | Letra Archivo Black | Google Fonts, The Archivo Black Project Authors | SIL Open Font License 1.1 (uso comercial permitido) |
 | Letra Inter | Google Fonts, The Inter Project Authors | SIL Open Font License 1.1 (uso comercial permitido) |
 | Voz de la historia (español) | Grabada con ElevenLabs desde `generadores/voces.mjs`; si falta, la voz instalada en el teléfono | Exige un plan de pago de ElevenLabs para vender el juego: comprobarlo antes de publicar |
+| Nave del battle royale e iconos de monedas | Hechos para este juego (`ovni.gd`, `iconos/t_monedas_*.svg`) | Propios |
 | Casas, edificios, torres, puentes, rocas gigantes, criaturas misteriosas, cajas y barriles | Hechos para este juego (`generadores/casas.mjs`, `misterios.mjs`) | Propios |
 | Icono e ilustraciones de carga | Dibujados con el propio juego (`pruebas/icono.gd`, `pruebas/portadas.gd`) | Propios |
 | Textura de sillares de los muros | Exportada con Material Maker 1.8 (ejemplo «stone wall») y retocada con `pruebas/muro.gd` | MIT, Rodolphe Suescun y colaboradores |
