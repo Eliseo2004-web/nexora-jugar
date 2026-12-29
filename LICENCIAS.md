@@ -11,7 +11,7 @@
 | Nave del battle royale e iconos de monedas | Hechos para este juego (`ovni.gd`, `iconos/t_monedas_*.svg`) | Propios |
 | Casas, edificios, torres, puentes, rocas gigantes, criaturas misteriosas, cajas y barriles | Hechos para este juego (`generadores/casas.mjs`, `misterios.mjs`) | Propios |
 | Icono e ilustraciones de carga | Dibujados con el propio juego (`pruebas/icono.gd`, `pruebas/portadas.gd`) | Propios |
-| Textura de sillares de los muros | Exportada con Material Maker 1.8 (ejemplo «stone wall») y retocada con `pruebas/muro.gd` | MIT, Rodolphe Suescun y colaboradores |
+| Texturas pintadas (piedra, corteza, muros, suelos) | Hechas para este juego (`generadores/texturas.mjs`) | Propias |
 | Complemento EffekseerForGodot4 1.80.7 | Effekseer project | MIT (uso comercial permitido; texto en `licencias/effekseer.txt`) |
 | 7 efectos de Effekseer (MagicThunder, MagicDark, MagicCold, LightningStrike, Benediction, BloodLance, ToonHit) | Muestras de Effekseer 1.80.8: NextSoft, Pierre, Tktk | CC-0 (dominio público) |
 | Física Jolt | Incluida en Godot; Jorrit Rouwe | MIT |
