@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NEXORA"><meta name="theme-color" content="#08051a"><meta name="robots" content="noindex">
+<title>NEXORA</title><link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png"><link rel="manifest" href="app.webmanifest">
+<style>
+:root{--at:env(safe-area-inset-top);--ar:env(safe-area-inset-right);--ab:env(safe-area-inset-bottom);--al:env(safe-area-inset-left)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#08051a;color:#fff;overflow:hidden;position:fixed;inset:0;font-family:-apple-system,system-ui,"Segoe UI",sans-serif;touch-action:none;overscroll-behavior:none}
+canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
+#carga{position:fixed;inset:0;z-index:2;background:linear-gradient(180deg,#08051a22,#08051ae6),#08051a url(portada.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px max(24px,var(--ar)) calc(28px + var(--ab)) max(24px,var(--al));transition:opacity .5s;text-align:center}
+#texto{font-size:17px;margin:0 0 12px;text-shadow:0 1px 6px #000}
+#barra{width:min(560px,80vw);height:12px;border-radius:6px;background:#1c1546;overflow:hidden}#barra i{display:block;height:100%;width:0;background:#ff9a33;border-radius:6px}
+#jugar{display:none;border:2px solid #ffdc80;border-radius:18px;background:#f96b19;color:#fff;font-weight:800;font-size:26px;line-height:1;font-family:inherit;padding:18px 56px}
+#gira{display:none;position:fixed;inset:0;z-index:5;background:#08051aee;align-items:center;justify-content:center;flex-direction:column;gap:18px;font-size:21px;text-align:center;padding:30px}
+#gira svg{width:92px;animation:g 2.4s ease-in-out infinite}@keyframes g{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#gira{display:flex}}@media (prefers-reduced-motion:reduce){#gira svg{animation:none;transform:rotate(-90deg)}}
+</style></head><body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="carga"><p id="texto" role="status">Descargando NEXORA…</p><div id="barra"><i></i></div><button id="jugar">Tocar para jugar</button></div>
+<div id="gira"><svg viewBox="0 0 60 60" fill="none" stroke="#8fefff" stroke-width="3" aria-hidden="true"><rect x="18" y="6" width="24" height="48" rx="5"/><path d="M27 48h6"/></svg>Gira el teléfono para jugar</div>
+<script src="index.js"></script>
+<script>
+const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40089620,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
+// menos puntos por pulgada en teléfonos: se ve casi igual y pesa la mitad
+if(dedo){const r=Math.min(window.devicePixelRatio||1,2);try{Object.defineProperty(window,'devicePixelRatio',{get:()=>r,configurable:true})}catch(e){}}
+window.nexoraBordes=()=>{const c=getComputedStyle(document.documentElement),p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:var(--at) var(--ar) var(--ab) var(--al)';document.body.append(p);const q=getComputedStyle(p),o=[q.paddingLeft,q.paddingTop,q.paddingRight,q.paddingBottom].map(parseFloat);p.remove();return o.concat(innerWidth).join(',')};
+const pon=t=>{$('texto').textContent=t},falla=e=>{console.error(e);const m=String(e&&e.message||e);$('carga').style.opacity=1;$('carga').style.display='flex';$('jugar').style.display='none';pon('No se pudo abrir: '+m.slice(0,160)+'. Cierra otras pestañas y vuelve a cargar la página.')};
+let pasos=0;window.nexoraPaso=()=>{pasos++;const b=$('barra');if(!b)return;b.style.display='block';const u=Math.min(97,Math.round(pasos/17*100));b.firstChild.style.width=u+'%';pon('Preparando el mundo… '+u+'%')};
+window.nexoraListo=()=>{$('carga').style.opacity=0;setTimeout(()=>$('carga').remove(),600)};
+for(const e of['gesturestart','dblclick','contextmenu'])document.addEventListener(e,x=>x.preventDefault(),{passive:false});
+document.addEventListener('touchmove',x=>x.preventDefault(),{passive:false});
+const faltan=Engine.getMissingFeatures({threads:false});
+if(faltan.length)falla('a este navegador le falta '+faltan.join(', '));
+else{const motor=new Engine(CFG);const MB=x=>(x/1048576).toFixed(0);
+ // se descarga todo antes, y se empieza con un toque: así Safari deja sonar la música
+ Promise.all([motor.init(CFG.executable),motor.preloadFile(CFG.mainPack||CFG.executable+'.pck')]).then(()=>{pon('');$('barra').style.display='none';$('jugar').style.display='block';$('jugar').focus();
+  $('jugar').onclick=()=>{$('jugar').style.display='none';pon('Preparando el mundo… La primera vez tarda más');if(!dedo||!/iPhone|iPad/.test(navigator.userAgent)){const d=document.documentElement;if(dedo&&d.requestFullscreen)d.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}
+   setTimeout(()=>motor.start({args:['--main-pack',CFG.mainPack||CFG.executable+'.pck'].concat((new URLSearchParams(location.search).get('a')||'').split(' ').filter(Boolean).length?['--'].concat(new URLSearchParams(location.search).get('a').split(' ')):[]),onExit:()=>location.reload()}).catch(falla),60)}}).catch(falla);
+ // progreso: el tamaño real lo dicen los archivos
+ const T=Object.values(CFG.fileSizes||{}).reduce((a,b)=>a+b,0);const F=window.fetch;let h=0;window.fetch=async(...a)=>{const r=await F(...a);if(!r.body||!/\.(wasm|pck)/.test(String(a[0].url||a[0])))return r;const l=r.body.getReader(),s=new ReadableStream({async pull(c){const{done,value}=await l.read();if(done)return c.close();h+=value.length;const u=Math.min(1,h/T);document.querySelector('#barra i').style.width=u*100+'%';pon('Descargando NEXORA… '+MB(h)+' de '+MB(T)+' MB');c.enqueue(value)}});return new Response(s,{status:r.status,headers:r.headers})}}
+</script></body></html>
+
