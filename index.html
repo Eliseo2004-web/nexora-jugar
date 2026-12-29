@@ -21,7 +21,7 @@ canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
 <div id="gira"><svg viewBox="0 0 60 60" fill="none" stroke="#8fefff" stroke-width="3" aria-hidden="true"><rect x="18" y="6" width="24" height="48" rx="5"/><path d="M27 48h6"/></svg>Gira el teléfono para jugar</div>
 <script src="index.js"></script>
 <script>
-const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40519164,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
+const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":43823768,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
 // menos puntos por pulgada en teléfonos: se ve casi igual y pesa la mitad
 if(dedo){const r=Math.min(window.devicePixelRatio||1,2);try{Object.defineProperty(window,'devicePixelRatio',{get:()=>r,configurable:true})}catch(e){}}
 window.nexoraBordes=()=>{const c=getComputedStyle(document.documentElement),p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:var(--at) var(--ar) var(--ab) var(--al)';document.body.append(p);const q=getComputedStyle(p),o=[q.paddingLeft,q.paddingTop,q.paddingRight,q.paddingBottom].map(parseFloat);p.remove();return o.concat(innerWidth).join(',')};
