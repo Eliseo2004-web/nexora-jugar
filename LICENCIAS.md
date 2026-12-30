@@ -7,7 +7,7 @@
 | Efectos de sonido y música (17 pistas) | Compuestos y sintetizados para este juego (`generadores/sonidos.mjs`, `musica.mjs`), sin muestras de terceros | Propios |
 | Letra Archivo Black | Google Fonts, The Archivo Black Project Authors | SIL Open Font License 1.1 (uso comercial permitido) |
 | Letra Inter | Google Fonts, The Inter Project Authors | SIL Open Font License 1.1 (uso comercial permitido) |
-| Voz de la historia (español) | Grabada con ElevenLabs desde `generadores/voces.mjs`; si falta, la voz instalada en el teléfono | Exige un plan de pago de ElevenLabs para vender el juego: comprobarlo antes de publicar |
+| Voz de la historia (español) | Grabada con ElevenLabs desde `generadores/voces.mjs`; si falta, la voz instalada en el teléfono | El plan Starter (de pago) incluye licencia comercial, también para juegos; lo grabado se puede seguir usando aunque se cancele (elevenlabs.io/pricing y su ayuda, dic. 2026) |
 | Nave del battle royale e iconos de monedas | Hechos para este juego (`ovni.gd`, `iconos/t_monedas_*.svg`) | Propios |
 | Casas, edificios, torres, puentes, rocas gigantes, criaturas misteriosas, cajas y barriles | Hechos para este juego (`generadores/casas.mjs`, `misterios.mjs`) | Propios |
 | Icono e ilustraciones de carga | Dibujados con el propio juego (`pruebas/icono.gd`, `pruebas/portadas.gd`) | Propios |
