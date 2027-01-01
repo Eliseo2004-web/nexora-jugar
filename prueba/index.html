@@ -19,6 +19,14 @@ canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="carga"><p id="texto" role="status">Descargando NEXORA…</p><div id="barra"><i></i></div><button id="jugar">Tocar para jugar</button></div>
 <div id="gira"><svg viewBox="0 0 60 60" fill="none" stroke="#8fefff" stroke-width="3" aria-hidden="true"><rect x="18" y="6" width="24" height="48" rx="5"/><path d="M27 48h6"/></svg>Gira el teléfono para jugar</div>
+<script>
+// Al final de cada imagen la librería pregunta a la gráfica si el recorte, la mezcla, etc. están activados, y la pregunta obliga a esperar a que
+// termine todo lo pendiente (22 ms por imagen medidos). Solo el juego cambia esos estados: se apuntan aquí y se contesta sin esperar.
+(()=>{if(!window.WebGL2RenderingContext)return;const P=WebGL2RenderingContext.prototype,C=new Set([3089,3042,2884,2929,2960]),M=new WeakMap(),de=g=>{let s=M.get(g);if(!s)M.set(g,s={});return s},
+en=P.enable,di=P.disable,ge=P.getParameter;
+P.enable=function(c){if(C.has(c))de(this)[c]=true;en.call(this,c)};P.disable=function(c){if(C.has(c))de(this)[c]=false;di.call(this,c)};
+P.getParameter=function(c){if(C.has(c)&&!this.isContextLost()){const s=de(this);return s[c]===undefined?(s[c]=ge.call(this,c)):s[c]}return ge.call(this,c)}})();
+</script>
 <script src="index.js"></script>
 <script>
 const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":96857160,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
