@@ -29,7 +29,7 @@ P.getParameter=function(c){if(C.has(c)&&!this.isContextLost()){const s=de(this);
 </script>
 <script src="index.js"></script>
 <script>
-const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":96857160,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
+const CFG={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":96857384,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},$=i=>document.getElementById(i),dedo=matchMedia('(pointer:coarse)').matches;
 // menos puntos por pulgada en teléfonos: se ve casi igual y pesa la mitad
 if(dedo){const r=Math.min(window.devicePixelRatio||1,2);try{Object.defineProperty(window,'devicePixelRatio',{get:()=>r,configurable:true})}catch(e){}}
 window.nexoraBordes=()=>{const c=getComputedStyle(document.documentElement),p=document.createElement('div');p.style.cssText='position:fixed;visibility:hidden;padding:var(--at) var(--ar) var(--ab) var(--al)';document.body.append(p);const q=getComputedStyle(p),o=[q.paddingLeft,q.paddingTop,q.paddingRight,q.paddingBottom].map(parseFloat);p.remove();return o.concat(innerWidth).join(',')};
